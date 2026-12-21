@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>MoneyWise</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<header>
+		<h1>MoneyWise</h1>
+		<p class="subtitle">Save more, stress less.</p>
+	</header>
+
+	<main>
+		<p id="message" class="message" role="status"></p>
+
+		<!-- Displays all savings goals and their progress -->
+		<section class="dashboard">
+			<h2>My Savings Goals</h2>
+			<div id="goal-list">Loading your goals...</div>
+		</section>
+
+		<div class="forms">
+			<!-- Form for adding a new savings goal -->
+			<section>
+				<h2>Add a Goal</h2>
+				<form id="add-form" novalidate>
+					<label for="goal-name">Goal Name</label>
+					<input id="goal-name" type="text" placeholder="e.g. Laptop" aria-describedby="name-error">
+					<p id="name-error" class="error" role="alert"></p>
+
+					<label for="goal-target">Target Amount ($)</label>
+					<input id="goal-target" type="number" placeholder="e.g. $500" step="0.01" aria-describedby="target-error">
+					<p id="target-error" class="error" role="alert"></p>
+
+					<label for="goal-deadline">Deadline</label>
+					<input id="goal-deadline" type="date" aria-describedby="deadline-error">
+					<p id="deadline-error" class="error" role="alert"></p>
+
+					<button type="submit">Add Goal</button>
+				</form>
+			</section>
+
+			<!-- Form for contributing to an existing goal -->
+			<section>
+				<h2>Record a Contribution</h2>
+				<form id="contribution-form" novalidate>
+					<label for="goal-picker">Savings Goal</label>
+					<select id="goal-picker" aria-describedby="picker-error"></select>
+					<p id="picker-error" class="error" role="alert"></p>
+
+					<label for="amount">Contribution Amount ($)</label>
+					<input id="amount" type="number" placeholder="e.g. $100" step="0.01" aria-describedby="amount-error">
+					<p id="amount-error" class="error" role="alert"></p>
+
+					<button type="submit">Contribute</button>
+				</form>
+			</section>
+		</div>
+
+		<!-- Displays monthly savings requirements and goal rankings -->
+		<section class="planning">
+			<h2>Plan Your Savings</h2>
+			<label for="as-of">Starting Date</label>
+			<input id="as-of" type="date">
+
+			<h3>Monthly Savings Required</h3>
+			<label for="monthly-picker">Savings Goal</label>
+			<select id="monthly-picker"></select>
+			<button id="monthly-button" type="button">Calculate Monthly Savings</button>
+			<p id="monthly-result" role="status"></p>
+
+			<h3>Savings Priority</h3>
+			<p>Goals are ranked by their required monthly savings. Overdue, unfunded goals are excluded.</p>
+			<button id="ranking-button" type="button">Rank My Goals</button>
+			<ol id="ranking-list" aria-live="polite"></ol>
+		</section>
+	</main>
+
+	<!-- Built from src/browser.ts when the server starts -->
+	<script src="app.js"></script>
+</body>
+</html>

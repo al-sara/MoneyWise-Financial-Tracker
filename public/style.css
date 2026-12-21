@@ -1,0 +1,178 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+    color: #243044;
+    line-height: 1.5;
+}
+
+header {
+    background-color: #183b32;
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 36px;
+}
+
+header p {
+    margin-bottom: 0;
+    color: #d6e7e1;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 24px;
+}
+
+section {
+    background-color: white;
+    padding: 24px;
+    margin-bottom: 24px;
+    border: 1px solid #dde3e8;
+    border-radius: 10px;
+}
+
+h2 {
+    margin-top: 0;
+}
+
+#goal-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+}
+
+.goal-card {
+    border: 1px solid #dde3e8;
+    border-radius: 8px;
+    background-color: #fafbfc;
+    padding: 20px;
+}
+
+.goal-card h3 {
+    margin-top: 0;
+    overflow-wrap: anywhere;
+}
+
+.goal-card p {
+    margin: 10px 0;
+}
+
+progress {
+    width: 100%;
+    height: 20px;
+    accent-color: #27845d;
+}
+
+.progress-label {
+    font-weight: bold;
+    color: #27845d;
+}
+
+.achieved {
+    background-color: #eef9f1;
+    border-color: #27845d;
+}
+
+.forms {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 12px;
+    margin-bottom: 6px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #b9c2cb;
+    border-radius: 5px;
+    background-color: white;
+    font-size: 16px;
+}
+
+button {
+    background-color: #27845d;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 16px;
+    margin-top: 14px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background-color: #1c6345;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid #27845d;
+    outline-offset: 3px;
+}
+
+.goal-card button {
+    background-color: #34465a;
+}
+
+.achieved button {
+    background-color: #27845d;
+}
+
+.error {
+    color: #b42318;
+    font-size: 14px;
+    margin: 4px 0;
+}
+
+.error:empty {
+    display: none;
+}
+
+#message {
+    font-weight: bold;
+    padding: 12px;
+    border-left: 4px solid #27845d;
+    background-color: white;
+}
+
+#message:empty {
+    display: none;
+}
+
+#monthly-result {
+    font-weight: bold;
+}
+
+#ranking-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid #dde3e8;
+}
+
+@media (max-width: 650px) {
+    .forms {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    main {
+        padding: 12px;
+    }
+}
